@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-slate2 font-body antialiased; font-family: 'Sentient', Georgia, serif; }
+h1,h2,h3,h4,.font-display { font-family: 'Gambetta', Georgia, serif; letter-spacing: -.01em; }
+input,select,textarea,button { font-family: 'Inter', system-ui, sans-serif; }
+::selection { background:#2563EB; color:#fff; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-royal-dark hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-royal/30; }
+  .btn-navy { @apply inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition hover:bg-navy-700 hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-navy/30; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-navy/20 bg-white px-6 py-3 text-sm font-semibold text-navy transition hover:border-royal hover:text-royal hover:-translate-y-0.5; }
+  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent-dark hover:-translate-y-0.5; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-royal; }
+  .card { @apply rounded-3xl border border-navy/5 bg-white shadow-soft transition duration-300 hover:shadow-lift hover:-translate-y-1; }
+  .input { @apply w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm text-slate2 placeholder:text-slate-400 outline-none transition focus:border-royal focus:ring-4 focus:ring-royal/15; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-navy/70; }
+}
+
+.reveal { opacity:0; transform: translateY(14px); transition: opacity .28s ease-out, transform .28s ease-out; will-change: opacity, transform; }
+.reveal.is-visible { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+.hero-grid-bg { background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 56px 56px; }
+.light-grid-bg { background-image: linear-gradient(rgba(16,42,67,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(16,42,67,.045) 1px, transparent 1px); background-size: 56px 56px; }
+@keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-track { animation: marquee 30s linear infinite; }
