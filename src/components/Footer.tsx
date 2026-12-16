@@ -36,7 +36,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-white/70">
               {educationServiceLinks.map((service) => <li key={service.to}><Link className="hover:text-accent" to={service.to}>{service.label}</Link></li>)}
               {divisions.map((d) => <li key={d.id}><Link className="hover:text-accent" to={d.path}>{d.name}</Link></li>)}
-              <li className="pl-4"><Link className="hover:text-accent" to="/digital-service-centre/services">Digital service orders</Link></li>
+              <li><Link className="hover:text-accent" to="/digital-service-centre/services">Digital service orders</Link></li>
               <li><Link className="hover:text-accent" to="/industries">Industries We Serve</Link></li>
             </ul>
           </nav>
