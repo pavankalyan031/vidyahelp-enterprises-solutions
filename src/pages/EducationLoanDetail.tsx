@@ -67,7 +67,9 @@ export default function EducationLoanDetail() {
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <img src={provider.logo} alt={provider.name} className="h-12 w-auto object-contain" />
+                  <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl border border-white/20 bg-white p-2">
+                    <img src={provider.logo} alt={`${provider.name} logo`} className="h-full w-full object-contain" />
+                  </span>
                   <span className={`px-3 py-1.5 rounded-full text-sm font-semibold ${provider.type === 'Public Bank' ? 'bg-green-500/20 text-green-400' : provider.type === 'Private Bank' ? 'bg-blue-500/20 text-blue-400' : provider.type === 'NBFC' ? 'bg-purple-500/20 text-purple-400' : 'bg-orange-500/20 text-orange-400'}`}>{provider.type}</span>
                 </div>
                 <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight mb-6">{provider.name} Education Loan</h1>

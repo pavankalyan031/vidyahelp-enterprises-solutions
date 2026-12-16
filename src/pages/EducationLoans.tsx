@@ -120,8 +120,13 @@ export default function EducationLoans() {
                         <span className="inline-flex rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-royal">Education finance</span>
                         <p className="mt-3 font-display text-base font-semibold leading-tight text-navy sm:text-lg">Funding for your next step</p>
                       </div>
-                      <span className="relative grid h-16 min-w-16 shrink-0 place-items-center rounded-2xl border border-white/90 bg-white px-3 text-base font-bold tracking-tight text-royal shadow-soft sm:text-lg">
-                        {provider.id === 'sbi' ? 'SBI' : provider.name.split(' ')[0].toUpperCase()}
+                      <span className="relative grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/90 bg-white p-2 shadow-soft">
+                        <img
+                          src={provider.logo}
+                          alt={`${provider.name} logo`}
+                          className="h-full w-full object-contain"
+                          loading="lazy"
+                        />
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
