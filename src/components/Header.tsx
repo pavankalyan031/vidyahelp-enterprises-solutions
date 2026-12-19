@@ -30,12 +30,11 @@ export function Header() {
   const [mobile, setMobile] = useState(false);
   const [drop, setDrop] = useState(false);
   const [studentDrop, setStudentDrop] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [studentServicesOpen, setStudentServicesOpen] = useState(false);
+  const [mobileSectionOpen, setMobileSectionOpen] = useState<'services' | 'students' | null>(null);
   const loc = useLocation();
   const { openQuote } = useQuote();
 
-  useEffect(() => { setMobile(false); setDrop(false); setStudentDrop(false); setServicesOpen(false); setStudentServicesOpen(false); window.scrollTo({ top: 0 }); }, [loc.pathname]);
+  useEffect(() => { setMobile(false); setDrop(false); setStudentDrop(false); setMobileSectionOpen(null); window.scrollTo({ top: 0 }); }, [loc.pathname]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on(); window.addEventListener('scroll', on, { passive: true });
@@ -108,34 +107,34 @@ export function Header() {
       </div>
 
       {mobile && (
-        <nav className="border-t border-navy/10 bg-white px-5 pb-6 pt-2 xl:hidden" aria-label="Mobile">
-          {plainLinks.slice(0, 2).map((l) => <NavLink key={l.to} to={l.to} className="block rounded-xl px-3 py-3 font-display text-lg font-semibold text-navy hover:bg-mist">{l.label}</NavLink>)}
-          <button onClick={() => setServicesOpen((v) => !v)} className="mt-3 flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-royal hover:bg-mist" aria-expanded={servicesOpen}>
+        <nav className="max-h-[calc(100dvh_-_5rem)] overflow-y-auto overscroll-contain border-t border-navy/10 bg-white px-4 pb-4 pt-1.5 sm:px-5 xl:hidden" aria-label="Mobile">
+          {plainLinks.slice(0, 2).map((l) => <NavLink key={l.to} to={l.to} className="block rounded-xl px-3 py-2 font-display text-base font-semibold text-navy hover:bg-mist">{l.label}</NavLink>)}
+          <button onClick={() => setMobileSectionOpen((open) => open === 'services' ? null : 'services')} className="mt-2 flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-royal hover:bg-mist" aria-expanded={mobileSectionOpen === 'services'}>
             Our Services
-            <ChevronDown size={15} className={`transition ${servicesOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown size={15} className={`transition ${mobileSectionOpen === 'services' ? 'rotate-180' : ''}`} />
           </button>
-          <div className={`overflow-hidden transition-all duration-200 ${servicesOpen ? 'max-h-[36rem]' : 'max-h-0'}`}>
+          <div className={`overflow-hidden transition-all duration-200 ${mobileSectionOpen === 'services' ? 'max-h-[36rem]' : 'max-h-0'}`}>
             {divisions.map((d) => (
-              <Link key={d.id} to={d.path} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-navy hover:bg-mist">
-                <d.icon size={17} className="text-accent" />{d.name}
+              <Link key={d.id} to={d.path} className="flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-[13px] font-semibold text-navy hover:bg-mist">
+                <d.icon size={16} className="text-accent" />{d.name}
               </Link>
             ))}
           </div>
-          {plainLinks.slice(2, 4).map((l) => <NavLink key={l.to} to={l.to} className="block rounded-xl px-3 py-3 font-display text-lg font-semibold text-navy hover:bg-mist">{l.label}</NavLink>)}
-          <button onClick={() => setStudentServicesOpen((v) => !v)} className="mt-3 flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-royal hover:bg-mist" aria-expanded={studentServicesOpen}>
+          {plainLinks.slice(2, 4).map((l) => <NavLink key={l.to} to={l.to} className="block rounded-xl px-3 py-2 font-display text-base font-semibold text-navy hover:bg-mist">{l.label}</NavLink>)}
+          <button onClick={() => setMobileSectionOpen((open) => open === 'students' ? null : 'students')} className="mt-2 flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-royal hover:bg-mist" aria-expanded={mobileSectionOpen === 'students'}>
             Students
-            <ChevronDown size={15} className={`transition ${studentServicesOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown size={15} className={`transition ${mobileSectionOpen === 'students' ? 'rotate-180' : ''}`} />
           </button>
-          <div className={`overflow-hidden transition-all duration-200 ${studentServicesOpen ? 'max-h-56' : 'max-h-0'}`}>
+          <div className={`overflow-hidden transition-all duration-200 ${mobileSectionOpen === 'students' ? 'max-h-64' : 'max-h-0'}`}>
             {educationServiceLinks.map((service) => (
-              <Link key={service.to} to={service.to} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-navy hover:bg-mist">
-                <service.icon size={17} className="text-royal" />{service.label}
+              <Link key={service.to} to={service.to} className="flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-[13px] font-semibold text-navy hover:bg-mist">
+                <service.icon size={16} className="text-royal" />{service.label}
               </Link>
             ))}
           </div>
-          {plainLinks.slice(4).map((l) => <NavLink key={l.to} to={l.to} className="block rounded-xl px-3 py-3 font-display text-lg font-semibold text-navy hover:bg-mist">{l.label}</NavLink>)}
-          <button onClick={() => { setMobile(false); openQuote(); }} className="btn-primary mt-4 w-full">Get a Quote <ArrowRight size={16} /></button>
-          <Link to="/partner" className="btn-ghost mt-3 w-full">Partner With Us</Link>
+          {plainLinks.slice(4).map((l) => <NavLink key={l.to} to={l.to} className="block rounded-xl px-3 py-2 font-display text-base font-semibold text-navy hover:bg-mist">{l.label}</NavLink>)}
+          <button onClick={() => { setMobile(false); openQuote(); }} className="btn-primary mt-3 w-full !py-2.5">Get a Quote <ArrowRight size={16} /></button>
+          <Link to="/partner" className="btn-ghost mt-2 w-full !py-2.5">Partner With Us</Link>
         </nav>
       )}
     </header>
