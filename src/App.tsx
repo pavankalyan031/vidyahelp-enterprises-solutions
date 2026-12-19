@@ -23,12 +23,14 @@ import EducationLoans from './pages/EducationLoans';
 import EducationLoanDetail from './pages/EducationLoanDetail';
 import Hostels from './pages/Hostels';
 import HostelDetail from './pages/HostelDetail';
+import MedicalTourism from './pages/MedicalTourism';
 
 const seo: Record<string, string> = {
   education: 'Student services, technical & professional training and institution services — admissions assistance, programming, data, AI/ML, cloud training.',
   'digital-it': 'Website & app development, software, digital marketing, branding, AI automation and cloud services for businesses.',
   bpo: 'BPO & BPS: customer support, back office, HR support, education process outsourcing, e-commerce ops and MIS reporting.',
   professional: 'Resume/CV creation, business profiles, presentations, project reports and professional documentation services.',
+  'medical-tourism': 'Medical Tourism Agency: end-to-end coordination for international patients coming to India for surgery and treatment — doctor consultations, quote comparison, medical visas, hospital admission, stay, airport transfers and post-surgery care.',
 };
 
 function ScrollToTop() { const { pathname } = useLocation(); useEffect(() => { window.scrollTo({ top: 0 }); }, [pathname]); return null; }
@@ -60,7 +62,8 @@ export default function App() {
           <Route path="/education/education-loans/:slug" element={<EducationLoanDetail />} />
           <Route path="/education/hostels" element={<Hostels />} />
           <Route path="/education/hostels/:slug" element={<HostelDetail />} />
-          {divisions.filter((d) => d.id !== 'service-centre').map((d) => (
+          <Route path="/medical-tourism" element={<MedicalTourism />} />
+          {divisions.filter((d) => d.id !== 'service-centre' && d.id !== 'medical-tourism').map((d) => (
             <Route key={d.id} path={d.path} element={<DivisionPage division={d} seoDesc={seo[d.id] ?? d.description} />} />
           ))}
           <Route path="*" element={<Navigate to="/" replace />} />

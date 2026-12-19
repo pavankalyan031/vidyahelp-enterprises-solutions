@@ -1,4 +1,4 @@
-import { GraduationCap, Code2, Headset, Printer, Briefcase } from 'lucide-react';
+import { GraduationCap, Code2, Headset, Printer, Briefcase, HeartPulse } from 'lucide-react';
 export interface ServiceCategory { title: string; items: string[]; }
 export interface Division {
   id: string; path: string; name: string; short: string; tagline: string; description: string;
@@ -77,6 +77,19 @@ export const divisions: Division[] = [
     highlights: ['CV & Resumes', 'Business Profiles', 'Presentations', 'Reports'],
     categories: [
       { title: 'Services', items: ['Resume and CV creation', 'Professional documentation', 'Business profile preparation', 'Company presentation design', 'Project reports and documentation', 'Digital document management', 'Administrative support', 'Business consultation coordination', 'Online application support'] },
+    ],
+  },
+  {
+    id: 'medical-tourism', path: '/medical-tourism', name: 'Medical Tourism Agency', short: 'Medical Tourism',
+    tagline: 'India Healthcare for International Patients',
+    description: 'We help international patients come to India for surgery and treatment — from online doctor consultations and treatment-quote comparisons to medical visas, hospital admission, stay, airport transfers and post-surgery care.',
+    icon: HeartPulse, accent: '#0EA5E9',
+    highlights: ['Cost Comparison', 'Top Hospitals', 'Medical Visa', 'Doctor Consults', 'Stay & Transfers', 'Post-Surgery Care'],
+    categories: [
+      { title: 'A. Treatment & Surgery Options', items: ['Cardiac surgery & bypass', 'Knee & hip replacement', 'Cosmetic & plastic surgery', 'Cancer treatment & oncology', 'Organ transplant coordination', 'IVF & fertility treatment', 'Dental treatments', 'Orthopedic & spine surgery', 'Neurology & brain surgery', 'Executive health checkups'] },
+      { title: 'B. Patient Coordination', items: ['Online doctor consultations', 'Treatment quote comparison', 'Hospital appointment booking', 'Medical visa invitation letters', 'Treatment cost estimation', 'Second-opinion coordination'] },
+      { title: 'C. Travel & Stay', items: ['Flight booking assistance', 'Airport pickup and drop', 'Accommodation near hospital', 'Local transport & transfers', 'Attendant stay arrangements', 'Travel insurance guidance'] },
+      { title: 'D. Post-Surgery Care', items: ['Follow-up doctor consultations', 'Recovery & rehabilitation planning', 'Medicines & reports coordination', 'Virtual aftercare from home country', 'Discharge planning', '24/7 patient support'] },
     ],
   },
 ];
