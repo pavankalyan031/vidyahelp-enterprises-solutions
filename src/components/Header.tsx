@@ -108,7 +108,7 @@ export function Header() {
       </div>
 
       {mobile && (
-        <nav className="absolute left-3 right-3 top-full z-50 max-h-[calc(100dvh_-_7rem)] overflow-y-auto overscroll-contain rounded-2xl border border-navy/10 bg-white/95 p-3 shadow-lift backdrop-blur-md sm:left-auto sm:right-6 sm:w-96 xl:hidden" aria-label="Mobile">
+        <nav className="absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh_-_7rem)] overflow-y-auto overscroll-contain rounded-2xl border border-navy/10 bg-white/95 p-3 shadow-lift backdrop-blur-md xl:hidden" aria-label="Mobile">
           {plainLinks.slice(0, 2).map((l) => <NavLink key={l.to} to={l.to} onClick={closeMobileMenu} className="block rounded-xl px-3 py-2 font-display text-base font-semibold text-navy hover:bg-mist">{l.label}</NavLink>)}
           <button onClick={() => setMobileSectionOpen((open) => open === 'services' ? null : 'services')} className={`mt-2 flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition ${mobileSectionOpen === 'services' ? 'bg-royal-light text-royal' : 'bg-mist/70 text-navy hover:bg-mist'}`} aria-expanded={mobileSectionOpen === 'services'}>
             Our Services
