@@ -250,16 +250,19 @@ export function CustomerOrderFlow({ selectedServiceId, onServiceChange }: Custom
               {notes.trim() && <div className="min-w-0"><span className="block text-[10px] text-slate2/60">Notes</span><span title={notes.trim()} className="block truncate text-xs font-medium text-navy">{notes.trim()}</span></div>}
               <div className="min-w-0 border-t border-navy/10 pt-1"><span className="block text-[10px] font-semibold text-navy">Indicative estimate</span><span className="block font-display text-lg font-semibold text-royal">{estimate === null ? 'Quote required' : formatPrice(estimate)}</span></div>
             </div>
-              <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-snug text-amber-950">
-                WhatsApp opens to our service number with your request details. Use the paperclip / + button in the chat to attach the selected files yourself, then press Send. Nothing is uploaded or paid on this website.
-              </div>
+            <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-snug text-amber-950">
+              {canShareFiles
+                ? 'Your device can share the actual selected files. Choose WhatsApp in the share menu, then press Send.'
+                : 'WhatsApp links cannot attach files automatically. After it opens, use the paperclip / + button to select these files from your device, then send. Nothing is uploaded or paid on this website.'}
+            </div>
             {shareError && <p className="mt-2 text-xs text-red-700" role="alert">{shareError}</p>}
             <div className="mt-3 grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setReviewOpen(false)} className="rounded-full border border-navy/15 px-3 py-2.5 text-xs font-semibold text-navy hover:bg-mist">Edit details</button>
-              <a href={whatsappLink(buildWhatsAppMessage())} target="_blank" rel="noreferrer" onClick={() => setHandoffStarted(true)} className="btn-primary !px-3 !py-2.5 text-xs"><MessageCircle size={15} /> Open WhatsApp</a>
-              {canShareFiles && (
-                <button type="button" onClick={() => { void shareOrderFiles(); }} className="rounded-full border border-navy/15 px-3 py-2.5 text-xs font-semibold text-navy hover:bg-mist">Share via device menu</button>
-              )}
+              {canShareFiles
+                ? <button type="button" onClick={() => { void shareOrderFiles(); }} className="btn-primary !px-3 !py-2.5 text-xs"><MessageCircle size={15} /> Share files &amp; request</button>
+                : <a href={whatsappLink(buildWhatsAppMessage())} target="_blank" rel="noreferrer" onClick={() => setHandoffStarted(true)} className="btn-primary !px-3 !py-2.5 text-xs">
+                    <MessageCircle size={15} /> Open WhatsApp
+                  </a>}
             </div>
           </div>
         </div>
