@@ -4,6 +4,7 @@ import { Seo, Reveal, SectionHead, Eyebrow, CheckList, ArrowLink, FaqAccordion }
 import { divisions, demoProjects, faqs } from '../data/content';
 import { useQuote } from '../components/Quote';
 import { FinalCTA } from '../components/Footer';
+import { portfolioMockups } from '../components/PortfolioImages';
 
 const why = [
   { icon: Layers, t: 'Multiple services, one organisation', d: 'Education, technology, BPO and document services under one roof — fewer vendors, simpler accountability.' },
@@ -192,22 +193,25 @@ export default function Home() {
             <Reveal><ArrowLink to="/portfolio">View Full Portfolio</ArrowLink></Reveal>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {demoProjects.slice(0, 3).map((p, i) => (
-              <Reveal key={p.title} delay={i * 90}>
-                <article className="card group h-full overflow-hidden">
-                  <div className={`relative h-44 bg-gradient-to-br ${p.gradient} p-5 text-white`}>
-                    <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur">{p.demo} Project</span>
-                    <p className="absolute bottom-5 left-5 right-5 font-display text-xl font-semibold leading-tight">{p.title}</p>
-                  </div>
-                  <div className="p-6">
-                    <p className="text-xs font-bold uppercase tracking-wider text-royal">{p.category}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-slate2/80">{p.desc}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">{p.tech.map((t) => <span key={t} className="rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold text-navy">{t}</span>)}</div>
-                    <div className="mt-5"><ArrowLink to="/portfolio">View Project</ArrowLink></div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+            {demoProjects.slice(0, 3).map((p, i) => {
+              const Mockup = portfolioMockups[p.title];
+              return (
+                <Reveal key={p.title} delay={i * 90}>
+                  <article className="card group h-full overflow-hidden">
+                    <div className="relative h-48 bg-white overflow-hidden">
+                      {Mockup && <Mockup className="w-full h-full object-cover" />}
+                      <span className="absolute top-3 left-3 w-fit rounded-full bg-navy/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur text-white">{p.demo} · {p.category}</span>
+                    </div>
+                    <div className="p-6">
+                      <p className="font-display text-xl font-semibold leading-tight text-navy">{p.title}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-slate2/80">{p.desc}</p>
+                      <div className="mt-4 flex flex-wrap gap-2">{p.tech.map((t) => <span key={t} className="rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold text-navy">{t}</span>)}</div>
+                      <div className="mt-5"><ArrowLink to="/portfolio">View Project</ArrowLink></div>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

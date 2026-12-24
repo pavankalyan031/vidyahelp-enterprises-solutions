@@ -62,7 +62,7 @@ export default function ServiceCentre() {
         <Reveal className="mt-10">
           <div className="flex items-start gap-4 rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:p-7">
             <ShieldAlert className="mt-1 shrink-0 text-amber-600" size={24} />
-            <p className="text-sm leading-relaxed text-amber-900"><strong>Important — assistance, not approval:</strong> VidyaHelp provides application and documentation assistance only. We do not guarantee government approval or outcomes, and regulated services must be handled through appropriately qualified or authorised professionals. Document uploads are processed solely for your request, stored privately, and deleted after fulfilment per our <Link to="/privacy-policy" className="font-semibold underline">Privacy Policy</Link>.</p>
+            <p className="text-sm leading-relaxed text-amber-900"><strong>Important — assistance, not approval:</strong> VidyaHelp provides application and documentation assistance only. We do not guarantee government approval or outcomes, and regulated services must be handled through appropriately qualified or authorised professionals. This website does not store Digital Service Centre order files; you choose whether to attach selected files in WhatsApp. Enquiry form attachments are sent only when a submission endpoint is configured. See our <Link to="/privacy-policy" className="font-semibold underline">Privacy Policy</Link>.</p>
           </div>
         </Reveal>
       </section>
@@ -72,9 +72,9 @@ export default function ServiceCentre() {
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.35fr]">
           <Reveal>
             <Eyebrow>Request a service</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-navy sm:text-4xl">Select, upload, submit — we handle the rest.</h2>
-            <p className="mt-4 leading-relaxed text-slate2/85">Choose your service, attach documents (PDF, JPG, PNG, DOC — max 10 MB) and give consent. You&apos;ll receive a quote and confirmation before any work begins. No online payment is taken on this website.</p>
-            <CheckList items={['Quote confirmed before printing / processing', 'Private handling — documents are never published', 'Retention & deletion after completion', 'Updates on call / WhatsApp']} />
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-navy sm:text-4xl">Describe your request — we&apos;ll help with next steps.</h2>
+            <p className="mt-4 leading-relaxed text-slate2/85">Tell us what you need and we&apos;ll confirm the service, price and timing. Enquiry form attachments are delivered only if a submission endpoint has been configured. Digital Service Centre order files are selected locally and attached manually in WhatsApp. No online payment is taken on this website.</p>
+            <CheckList items={['Quote confirmed before processing', 'Order files are not uploaded by this website', 'Attach files in WhatsApp only if you choose', 'Updates arranged on call / WhatsApp']} />
           </Reveal>
           <Reveal delay={100}><div className="card p-7 sm:p-8"><EnquiryForm showUpload presetCategory="Digital Service Centres" presetSubject="Digital Service Centre request" submitLabel="Submit Service Request" /></div></Reveal>
         </div>

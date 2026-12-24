@@ -74,7 +74,6 @@ export function WhatsAppFloat() {
     <a href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
       className="fixed bottom-5 right-5 z-[90] grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lift transition hover:scale-105">
       <MessageCircle size={26} />
-      <span className="absolute right-full mr-3 hidden whitespace-nowrap rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white sm:block">Chat with us</span>
     </a>
   );
 }
@@ -85,7 +84,6 @@ export function CallFloat() {
     <a href={tel} aria-label="Call us"
       className="fixed right-5 z-[90] grid h-14 w-14 place-items-center rounded-full bg-royal text-white shadow-lift transition hover:scale-105 bottom-24">
       <Phone size={24} />
-      <span className="absolute right-full mr-3 hidden whitespace-nowrap rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white sm:block">Call us</span>
     </a>
   );
 }

@@ -54,7 +54,8 @@ const copy = {
 export default function MedicalTourism() {
   const [preferredLanguages, setPreferredLanguages] = useState<string[]>(['English']);
   const [languageError, setLanguageError] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'demo' | 'error'>('idle');
+  const [whatsappDraft, setWhatsappDraft] = useState('');
   const t = copy;
 
   const togglePreferredLanguage = (selected: string) => {
@@ -81,11 +82,22 @@ export default function MedicalTourism() {
       if (siteConfig.formsEndpoint) {
         const response = await fetch(siteConfig.formsEndpoint, { method: 'POST', body: values });
         if (!response.ok) throw new Error('Consultation request could not be submitted.');
+        setStatus('success');
+        form.reset();
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        const draft = [
+          'Hello VidyaHelp, I would like to request an international patient consultation.',
+          `Name: ${values.get('name') ?? ''}`,
+          `Email: ${values.get('email') ?? ''}`,
+          `Phone / WhatsApp: ${values.get('phone') ?? ''}`,
+          values.get('country') ? `Country of residence: ${values.get('country')}` : '',
+          `Treatment interest: ${values.get('treatment') || 'Not sure yet'}`,
+          `Preferred contact languages: ${preferredLanguages.join(', ')}`,
+          `Message: ${values.get('message') ?? ''}`,
+        ].filter(Boolean).join('\n');
+        setWhatsappDraft(whatsappLink(draft));
+        setStatus('demo');
       }
-      setStatus('success');
-      form.reset();
     } catch {
       setStatus('error');
     }
@@ -271,8 +283,14 @@ export default function MedicalTourism() {
             <p className="mt-2 text-xs text-slate2/65">We support international patients travelling to India. Sharing your country of residence is optional.</p>
             {status === 'success' ? (
               <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-900" role="status">
-                <p className="font-semibold">Thank you—your request is ready.</p>
-                <p className="mt-1">{siteConfig.formsEndpoint ? 'Our coordination team will follow up.' : 'Preview mode: connect VITE_FORMS_ENDPOINT to deliver consultation requests to your team.'}</p>
+                <p className="font-semibold">Thank you—your request has been sent.</p>
+                <p className="mt-1">Our coordination team will follow up.</p>
+              </div>
+            ) : status === 'demo' ? (
+              <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950" role="status">
+                <p className="font-semibold">Your request has not been sent yet.</p>
+                <p className="mt-1">No submission endpoint is configured, so your details have not left this device. Continue in WhatsApp and press Send to contact our team.</p>
+                <a href={whatsappDraft} target="_blank" rel="noreferrer" className="btn-primary mt-4">Continue in WhatsApp <ArrowRight size={16} /></a>
               </div>
             ) : (
               <form className="mt-6 space-y-4" onSubmit={submitConsultation}>

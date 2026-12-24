@@ -25,7 +25,7 @@ export default function Contact() {
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
-          <Reveal><div className="card p-7 sm:p-8"><h2 className="font-display text-2xl font-semibold text-navy">Send an enquiry</h2><p className="mb-6 mt-1 text-sm text-slate2/70">All fields marked * are required. We never share your details.</p><EnquiryForm submitLabel="Send Message" /></div></Reveal>
+          <Reveal><div className="card p-7 sm:p-8"><h2 className="font-display text-2xl font-semibold text-navy">Send an enquiry</h2><p className="mb-6 mt-1 text-sm text-slate2/70">All fields marked * are required. If no form endpoint is configured, you can continue by sending a WhatsApp draft yourself.</p><EnquiryForm submitLabel="Send Message" /></div></Reveal>
           <div className="space-y-5">
             <Reveal><div className="card p-7"><MapPin className="text-royal" size={22} /><h3 className="mt-3 font-display text-lg font-semibold text-navy">Visit / Address</h3><p className="mt-1 text-sm leading-relaxed text-slate2/80">{siteConfig.address}</p><p className="text-sm text-slate2/60">Configure your real address in <code className="rounded bg-mist px-1">src/data/site.ts</code>.</p></div></Reveal>
             <Reveal delay={90}>

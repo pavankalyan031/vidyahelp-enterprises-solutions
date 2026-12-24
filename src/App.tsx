@@ -33,9 +33,22 @@ const seo: Record<string, string> = {
   'medical-tourism': 'Medical Tourism Agency: end-to-end coordination for international patients coming to India for surgery and treatment — doctor consultations, quote comparison, medical visas, hospital admission, stay, airport transfers and post-surgery care.',
 };
 
-function ScrollToTop() { const { pathname } = useLocation(); useEffect(() => { window.scrollTo({ top: 0 }); }, [pathname]); return null; }
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+      return;
+    }
+    window.scrollTo({ top: 0 });
+  }, [hash, pathname]);
+  return null;
+}
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isServiceOrderPage = pathname === '/digital-service-centre/services';
+
   return (
     <QuoteProvider>
       <ScrollToTop />
@@ -51,6 +64,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/digital-service-centre" element={<ServiceCentre />} />
           <Route path="/digital-service-centre/services" element={<DigitalServicesOrder />} />
+          <Route path="/digital-service-centre/login" element={<Navigate to="/digital-service-centre/services#order" replace />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/refund-policy" element={<Refund />} />
@@ -70,8 +84,8 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <CallFloat />
-      <WhatsAppFloat />
+      {!isServiceOrderPage && <CallFloat />}
+      {!isServiceOrderPage && <WhatsAppFloat />}
     </QuoteProvider>
   );
 }

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { X, Loader2, CheckCircle2, Send } from 'lucide-react';
-import { serviceCategories, siteConfig } from '../data/site';
+import { serviceCategories, siteConfig, whatsappLink } from '../data/site';
 
 const Ctx = createContext<{ openQuote: (preset?: string) => void }>({ openQuote: () => {} });
 export const useQuote = () => useContext(Ctx);
@@ -48,7 +48,7 @@ export function EnquiryForm({ presetCategory = '', presetSubject = '', compact =
 }) {
   const [f, setF] = useState<Fields>({ name: '', email: '', phone: '', company: '', category: presetCategory, subject: presetSubject, message: '' });
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'demo' | 'error'>('idle');
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState('');
   const [consent, setConsent] = useState(false);
@@ -85,18 +85,40 @@ export function EnquiryForm({ presetCategory = '', presetSubject = '', compact =
         files.forEach((file) => fd.append('documents', file));
         const res = await fetch(siteConfig.formsEndpoint, { method: 'POST', body: fd });
         if (!res.ok) throw new Error('submit failed');
+        setStatus('success');
+        onDone?.();
       } else {
-        await new Promise((r) => setTimeout(r, 900)); // demo mode — configure VITE_FORMS_ENDPOINT
+        setStatus('demo');
       }
-      setStatus('success'); onDone?.();
     } catch { setStatus('error'); }
   };
+
+  if (status === 'demo') {
+    const message = [
+      'Hello VidyaHelp, I would like to make an enquiry.',
+      `Name: ${f.name.trim()}`,
+      `Email: ${f.email.trim()}`,
+      `Phone: ${f.phone.trim()}`,
+      `Service: ${f.category}`,
+      `Subject: ${f.subject.trim()}`,
+      `Message: ${f.message.trim()}`,
+      files.length ? 'I will attach my files manually in WhatsApp.' : '',
+    ].filter(Boolean).join('\n');
+    return (
+      <div className={`rounded-2xl border border-amber-200 bg-amber-50 text-center ${compact ? 'px-4 py-5' : 'p-6'}`} role="status">
+        <h4 className="font-display text-lg font-semibold text-navy">This form did not send your enquiry</h4>
+        <p className="mt-2 text-sm text-slate2/80">No submission endpoint is configured, so your details and files have not left this device. Continue in WhatsApp to send your message; attach any files there yourself.</p>
+        <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="btn-primary mt-4">Continue in WhatsApp</a>
+        <button type="button" onClick={() => setStatus('idle')} className="mt-4 block w-full text-sm font-semibold text-royal hover:underline">Back to the form</button>
+      </div>
+    );
+  }
 
   if (status === 'success') return (
     <div className={`rounded-2xl border border-emerald-200 bg-emerald-50 text-center ${compact ? 'px-4 py-5' : 'p-6'}`} role="status">
       <CheckCircle2 className="mx-auto text-emerald-600" size={compact ? 28 : 36} />
       <h4 className={`${compact ? 'mt-2 text-lg' : 'mt-3 text-xl'} font-display font-semibold text-navy`}>Enquiry received — thank you{f.name ? `, ${f.name.split(' ')[0]}` : ''}!</h4>
-      <p className="mt-1 text-sm text-slate2/80">Our team will get in touch shortly. {!siteConfig.formsEndpoint && 'Demo mode: connect VITE_FORMS_ENDPOINT in .env.local to receive submissions by email/API.'}</p>
+      <p className="mt-1 text-sm text-slate2/80">Your enquiry has been sent to our team. We will get in touch shortly.</p>
     </div>
   );
 
@@ -129,9 +151,9 @@ export function EnquiryForm({ presetCategory = '', presetSubject = '', compact =
           {fileError && <p className="mt-2 text-xs font-medium text-red-600">{fileError}</p>}
           <label className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-slate2/80">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
-            I consent to VidyaHelp processing these documents solely for this request. Files are stored privately (never public) and deleted after fulfilment per our Privacy Policy.
+            I agree to share these files for this enquiry. They are sent only if a submission endpoint is configured; otherwise the form runs in demo mode and does not deliver them. The endpoint provider's privacy and retention terms apply.
           </label>
-          <p className="mt-2 text-[11px] text-slate2/60">Production storage: connect a private bucket (S3/Supabase Storage) via your backend — see README. Never expose uploads publicly.</p>
+          <p className="mt-2 text-[11px] text-slate2/60">Do not attach sensitive documents unless necessary. Digital Service Centre order files are not uploaded here; attach them manually in WhatsApp if you choose.</p>
         </div>
       )}
 
